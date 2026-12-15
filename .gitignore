@@ -8,3 +8,13 @@ venv/
 *.pt
 out/
 preview-out/
+._*
+data/behave/*.avi
+data/behave/*.xgtf
+data/behave/markup.txt
+.venv-video/
+data/behave/processed/
+data/caviar/*/*.mpg
+data/caviar/*/*.xml
+data/caviar/**/*.part
+data/

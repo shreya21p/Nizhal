@@ -1,0 +1,408 @@
+{
+  "cases": [
+    {
+      "case": "following",
+      "passed_demo_expectation": true,
+      "reference": {
+        "activity": "Following",
+        "participants": [
+          0,
+          1
+        ],
+        "start_s": 251.68,
+        "end_s": 255.36,
+        "source": "Original BEHAVE markup, groups retained in source order",
+        "direction_policy": "Participant-pair match; source actor-order wording is ambiguous. Model direction follows measured trailing motion."
+      },
+      "short_following_review_candidates": 1,
+      "standard_20s_alerts": 0,
+      "analysis_windows": 52,
+      "first_matched_emission_s": 253.60000000000022,
+      "delay_from_source_event_s": 1.9200000000002149,
+      "source_video_offset_s": 240.0,
+      "alerts": [
+        {
+          "follower": 12,
+          "leader": 11,
+          "start": 251.60000000000022,
+          "end": 255.60000000000022,
+          "emitted_at": 253.60000000000022,
+          "peak": 6.0,
+          "decision": "human_review",
+          "kind": "short_following_candidate",
+          "reasons": {
+            "lag_s": 1.2999999999999998,
+            "path_gap_m": 0.17339010524747792,
+            "behind_m": 1.8521852155475678,
+            "lateral_m": 0.2995956749920846
+          }
+        }
+      ],
+      "identity_association": {
+        "method": "nearest-centroid Hungarian association, distance <= one reference box height, >=3 votes and >=90% purity",
+        "mapping": {
+          "1": 1,
+          "3": 2,
+          "11": 0,
+          "12": 1
+        },
+        "details": {
+          "1": {
+            "reference_id": 1,
+            "votes": 4,
+            "purity": 1.0
+          },
+          "2": {
+            "reference_id": 0,
+            "votes": 6,
+            "purity": 0.8571428571428571
+          },
+          "3": {
+            "reference_id": 2,
+            "votes": 5,
+            "purity": 1.0
+          },
+          "4": {
+            "reference_id": 1,
+            "votes": 2,
+            "purity": 1.0
+          },
+          "5": {
+            "reference_id": 0,
+            "votes": 1,
+            "purity": 1.0
+          },
+          "11": {
+            "reference_id": 0,
+            "votes": 16,
+            "purity": 1.0
+          },
+          "12": {
+            "reference_id": 1,
+            "votes": 20,
+            "purity": 1.0
+          },
+          "19": {
+            "reference_id": 0,
+            "votes": 1,
+            "purity": 1.0
+          }
+        },
+        "purpose": "identity check only; not IoU localization accuracy"
+      },
+      "iou_localization_diagnostic": {
+        "mapping": {},
+        "tracks": {
+          "3": {
+            "annotation_id": 0,
+            "matched_frames": 4,
+            "purity": 1.0
+          },
+          "1": {
+            "annotation_id": 1,
+            "matched_frames": 2,
+            "purity": 1.0
+          },
+          "2": {
+            "annotation_id": 0,
+            "matched_frames": 3,
+            "purity": 1.0
+          },
+          "11": {
+            "annotation_id": 0,
+            "matched_frames": 2,
+            "purity": 1.0
+          }
+        },
+        "matched_annotated_boxes": 11,
+        "annotated_boxes_at_sampled_frames": 80,
+        "annotated_box_coverage": 0.1375,
+        "iou_threshold": 0.3,
+        "purity_threshold": 0.6,
+        "note": "Diagnostic IoU assignment, not official tracking metrics. Incomplete ground truth prevents detection precision claims."
+      },
+      "extraction": {
+        "elapsed_s": 67.79215370793827,
+        "weights": "data/yolov8s.pt",
+        "imgsz": 960,
+        "confidence": 0.05,
+        "device": "cpu",
+        "sampled_frames": 300,
+        "ultralytics_version": "8.4.239",
+        "rotation": 0,
+        "tracker": "bytetrack_sensitive.yaml"
+      }
+    },
+    {
+      "case": "companions",
+      "passed_demo_expectation": true,
+      "reference": {
+        "activity": "Meet / walk together / split",
+        "following_alert_expected": false,
+        "source": "CAVIAR Meet_WalkSplit scenario; no-following is the declared demo expectation, not a dedicated CAVIAR stalking label"
+      },
+      "short_following_review_candidates": 0,
+      "standard_20s_alerts": 0,
+      "analysis_windows": 282,
+      "first_matched_emission_s": null,
+      "delay_from_source_event_s": null,
+      "source_video_offset_s": 0.0,
+      "alerts": [],
+      "identity_association": {
+        "method": "nearest-centroid Hungarian association, distance <= one reference box height, >=3 votes and >=90% purity",
+        "mapping": {
+          "1": 0,
+          "2": 1,
+          "22": 3,
+          "34": 3,
+          "51": 6,
+          "5": 7,
+          "64": 7,
+          "61": 3,
+          "65": 7,
+          "70": 7,
+          "91": 7
+        },
+        "details": {
+          "1": {
+            "reference_id": 0,
+            "votes": 10,
+            "purity": 1.0
+          },
+          "2": {
+            "reference_id": 1,
+            "votes": 144,
+            "purity": 1.0
+          },
+          "17": {
+            "reference_id": 1,
+            "votes": 1,
+            "purity": 1.0
+          },
+          "4": {
+            "reference_id": 2,
+            "votes": 7,
+            "purity": 0.5
+          },
+          "22": {
+            "reference_id": 3,
+            "votes": 34,
+            "purity": 1.0
+          },
+          "35": {
+            "reference_id": 3,
+            "votes": 62,
+            "purity": 0.7948717948717948
+          },
+          "18": {
+            "reference_id": 5,
+            "votes": 1,
+            "purity": 1.0
+          },
+          "34": {
+            "reference_id": 3,
+            "votes": 13,
+            "purity": 1.0
+          },
+          "44": {
+            "reference_id": 6,
+            "votes": 2,
+            "purity": 1.0
+          },
+          "45": {
+            "reference_id": 6,
+            "votes": 1,
+            "purity": 1.0
+          },
+          "38": {
+            "reference_id": 5,
+            "votes": 5,
+            "purity": 0.8333333333333334
+          },
+          "51": {
+            "reference_id": 6,
+            "votes": 4,
+            "purity": 1.0
+          },
+          "5": {
+            "reference_id": 7,
+            "votes": 6,
+            "purity": 1.0
+          },
+          "57": {
+            "reference_id": 6,
+            "votes": 1,
+            "purity": 1.0
+          },
+          "64": {
+            "reference_id": 7,
+            "votes": 4,
+            "purity": 1.0
+          },
+          "61": {
+            "reference_id": 3,
+            "votes": 6,
+            "purity": 1.0
+          },
+          "65": {
+            "reference_id": 7,
+            "votes": 8,
+            "purity": 1.0
+          },
+          "70": {
+            "reference_id": 7,
+            "votes": 23,
+            "purity": 1.0
+          },
+          "88": {
+            "reference_id": 3,
+            "votes": 2,
+            "purity": 1.0
+          },
+          "91": {
+            "reference_id": 7,
+            "votes": 14,
+            "purity": 1.0
+          },
+          "75": {
+            "reference_id": 7,
+            "votes": 2,
+            "purity": 1.0
+          }
+        },
+        "purpose": "identity check only; not IoU localization accuracy"
+      },
+      "iou_localization_diagnostic": {
+        "mapping": {
+          "1": 0,
+          "2": 1,
+          "22": 3,
+          "35": 3,
+          "38": 5,
+          "5": 7,
+          "61": 3,
+          "70": 7,
+          "91": 7
+        },
+        "tracks": {
+          "1": {
+            "annotation_id": 0,
+            "matched_frames": 10,
+            "purity": 1.0
+          },
+          "2": {
+            "annotation_id": 1,
+            "matched_frames": 167,
+            "purity": 1.0
+          },
+          "22": {
+            "annotation_id": 3,
+            "matched_frames": 34,
+            "purity": 1.0
+          },
+          "35": {
+            "annotation_id": 3,
+            "matched_frames": 92,
+            "purity": 0.9782608695652174
+          },
+          "44": {
+            "annotation_id": 6,
+            "matched_frames": 2,
+            "purity": 1.0
+          },
+          "45": {
+            "annotation_id": 6,
+            "matched_frames": 2,
+            "purity": 1.0
+          },
+          "38": {
+            "annotation_id": 5,
+            "matched_frames": 8,
+            "purity": 1.0
+          },
+          "51": {
+            "annotation_id": 6,
+            "matched_frames": 3,
+            "purity": 1.0
+          },
+          "5": {
+            "annotation_id": 7,
+            "matched_frames": 5,
+            "purity": 1.0
+          },
+          "4": {
+            "annotation_id": 6,
+            "matched_frames": 2,
+            "purity": 1.0
+          },
+          "61": {
+            "annotation_id": 3,
+            "matched_frames": 9,
+            "purity": 1.0
+          },
+          "64": {
+            "annotation_id": 7,
+            "matched_frames": 2,
+            "purity": 1.0
+          },
+          "65": {
+            "annotation_id": 7,
+            "matched_frames": 1,
+            "purity": 1.0
+          },
+          "70": {
+            "annotation_id": 7,
+            "matched_frames": 10,
+            "purity": 1.0
+          },
+          "91": {
+            "annotation_id": 7,
+            "matched_frames": 14,
+            "purity": 1.0
+          }
+        },
+        "matched_annotated_boxes": 361,
+        "annotated_boxes_at_sampled_frames": 894,
+        "annotated_box_coverage": 0.40380313199105144,
+        "iou_threshold": 0.3,
+        "purity_threshold": 0.6,
+        "note": "Diagnostic IoU assignment, not official tracking metrics. Incomplete ground truth prevents detection precision claims."
+      },
+      "extraction": {
+        "elapsed_s": 65.32403937517665,
+        "weights": "data/yolov8s.pt",
+        "imgsz": 960,
+        "confidence": 0.05,
+        "device": "cpu",
+        "sampled_frames": 312,
+        "ultralytics_version": "8.4.239",
+        "rotation": 270,
+        "tracker": "bytetrack_sensitive.yaml"
+      }
+    }
+  ],
+  "tracking_comparison": [
+    {
+      "clip": "companions_split",
+      "before_coverage": 0.06263982102908278,
+      "after_coverage": 0.40380313199105144,
+      "matched_after": 361,
+      "reference_boxes": 894
+    },
+    {
+      "clip": "fight_chase",
+      "before_coverage": 0.08020698576972833,
+      "after_coverage": 0.4890038809831824,
+      "matched_after": 378,
+      "reference_boxes": 773
+    }
+  ],
+  "weights_sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+  "limitations": [
+    "Selected development demos; not independent generalization accuracy.",
+    "Short-following review mode is separate from the unchanged 20-second scorer.",
+    "Annotations are used only for evaluation, never as detections or score inputs.",
+    "BEHAVE event pair is matched with documented centroid identity association; IoU coverage remains separately visible.",
+    "No fight/fall action classifier has been added."
+  ]
+}

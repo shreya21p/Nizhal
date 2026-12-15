@@ -8,4 +8,5 @@ class Cfg:
     threshold: float = 6.; end_threshold: float = 3.; alpha: float = 3.; p0: float = .1
     queue_min_people: int = 3; queue_width_m: float = 2.5; corridor_width_m: float = 2.; common_origin_radius_m: float = 2.5
     follows_many_min_leaders: int = 2; queue_penalty: float = .1; corridor_penalty: float = .2
+    min_trail_score: float = .25
     seed: int = 0

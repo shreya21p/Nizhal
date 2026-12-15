@@ -10,7 +10,7 @@ def _events(pos, speed, cfg):
         if low[i]:
             j=i
             while j<n and low[j]: j+=1
-            if j-i>=stop_n: ev.append({'kind':'stop','time':(i+j-1)*cfg.dt,'location':pos[min(n-1,(i+j-1)//2)].tolist()})
+            if j-i>=stop_n: ev.append({'kind':'stop','time':(i+j-1)*cfg.dt/2,'location':pos[min(n-1,(i+j-1)//2)].tolist()})
             i=j
         else:i+=1
     heading=np.unwrap(np.arctan2(np.diff(pos[:,1],prepend=pos[0,1]),np.diff(pos[:,0],prepend=pos[0,0])))
@@ -23,16 +23,29 @@ def _events(pos, speed, cfg):
 
 def make_grid(tracks, fps, width, height, cfg=Cfg(), coords='pixel', calib=None):
     from .geometry import foot_points, pixels_to_world
-    maxf=max((max(v[0] for v in rows) for rows in tracks.values()), default=0); t=np.arange(0,(maxf+1)/fps,cfg.dt); out={}
+    if not np.isfinite(fps) or fps<=0: raise ValueError('fps must be finite and positive')
+    maxf=max((max(v[0] for v in rows) for rows in tracks.values() if rows), default=0); t=np.arange(0,(maxf+1)/fps,cfg.dt); out={}
     all_heights=[float(row[4]-row[2]) for rows in tracks.values() for row in rows if len(row)>=5 and row[4]>row[2]]
     global_px_per_m=float(np.median(all_heights)/1.7) if all_heights else 1.
     for tid, rows in tracks.items():
-        a=np.asarray(rows,float); times=a[:,0]/fps; xy=pixels_to_world(foot_points(a[:,1:5]),calib,px_per_m=global_px_per_m if not calib else None)
+        if not rows: continue
+        a=np.asarray(sorted(rows,key=lambda r:r[0]),float); times=a[:,0]/fps; xy=pixels_to_world(foot_points(a[:,1:5]),calib,px_per_m=global_px_per_m if not calib else None)
+        if not np.isfinite(a).all() or np.any(np.diff(times)<=0): raise ValueError(f'Invalid or duplicate observations for track {tid}')
         if times[-1]-times[0]<cfg.min_track_s: continue
-        valid=(t>=times[0])&(t<=times[-1]); x=np.full((len(t),2),np.nan); x[valid]=np.c_[np.interp(t[valid],times,xy[:,0]),np.interp(t[valid],times,xy[:,1])]
+        span=(t>=times[0])&(t<=times[-1]); right=np.clip(np.searchsorted(times,t),0,len(times)-1); left=np.maximum(0,right-1)
+        valid=span&((times[right]-times[left]<=cfg.max_gap_s)|np.isclose(t,times[right]))
+        x=np.c_[np.interp(t,times,xy[:,0]),np.interp(t,times,xy[:,1])]
         real=np.zeros(len(t),bool); real[np.searchsorted(t,times.clip(t[0],t[-1]))]=True; q=np.convolve(real.astype(float),np.ones(max(1,round(cfg.max_gap_s/(2*cfg.dt)))),'same')>0
-        if len(t)>=7: smooth=savgol_filter(np.nan_to_num(x,nan=0),7,2,axis=0)
-        else: smooth=x
-        vel=np.gradient(smooth,cfg.dt,axis=0); speed=np.linalg.norm(vel,axis=1)
-        out[int(tid)]={'time':t,'pos':smooth,'velocity':vel,'speed':speed,'quality':float(q[valid].mean() if valid.any() else 0),'events':_events(smooth,speed,cfg),'valid':valid}
+        smooth=np.full_like(x,np.nan); vel=np.zeros_like(x); events=[]
+        # Never create motion or events through missing observations or track edges.
+        for segment in np.split(np.flatnonzero(valid),np.where(np.diff(np.flatnonzero(valid))>1)[0]+1):
+            if not len(segment): continue
+            p=x[segment]; p=savgol_filter(p,7,2,axis=0) if len(p)>=7 else p
+            smooth[segment]=p
+            if len(p)<2: continue
+            vel[segment]=np.gradient(p,cfg.dt,axis=0)
+            for e in _events(p,np.linalg.norm(vel[segment],axis=1),cfg):
+                e['time']+=float(t[segment[0]]); events.append(e)
+        speed=np.linalg.norm(vel,axis=1)
+        out[int(tid)]={'time':t,'pos':smooth,'velocity':vel,'speed':speed,'quality':float(q[span].mean() if span.any() else 0),'events':events,'valid':valid}
     return out

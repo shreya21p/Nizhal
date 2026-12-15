@@ -1,6 +1,7 @@
 import argparse, sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
+from bootstrap import bootstrap
+bootstrap()
 from nizhal.synthetic import make_scene
 from nizhal.pipeline import analyze
 def main():

@@ -1,0 +1,355 @@
+{
+  "config": {
+    "dt": 0.2,
+    "min_track_s": 6.0,
+    "max_gap_s": 1.0,
+    "overlap_s": 10.0,
+    "candidate_radius_m": 8.0,
+    "lag_min_s": 1.0,
+    "lag_max_s": 15.0,
+    "window_s": 20.0,
+    "step_s": 2.0,
+    "stop_speed": 0.25,
+    "stop_s": 1.5,
+    "turn_deg": 40.0,
+    "turn_window_s": 1.2,
+    "turn_speed": 0.4,
+    "threshold": 6.0,
+    "end_threshold": 3.0,
+    "alpha": 3.0,
+    "p0": 0.1,
+    "queue_min_people": 3,
+    "queue_width_m": 2.5,
+    "corridor_width_m": 2.0,
+    "common_origin_radius_m": 2.5,
+    "follows_many_min_leaders": 2,
+    "queue_penalty": 0.1,
+    "corridor_penalty": 0.2,
+    "min_trail_score": 0.25,
+    "seed": 0
+  },
+  "synthetic": {
+    "metrics": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 10,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "cases": 30
+    },
+    "baseline_undirected_metrics": {
+      "tp": 10,
+      "fp": 142,
+      "fn": 5,
+      "precision": 0.06578947368421052,
+      "recall": 0.6666666666666666,
+      "f1": 0.11976047904191617,
+      "cases": 30
+    },
+    "scenarios": {
+      "delayed_bends": {
+        "cases": 5,
+        "predicted_pairs": 5,
+        "expected_pairs": 5
+      },
+      "companions": {
+        "cases": 5,
+        "predicted_pairs": 0,
+        "expected_pairs": 0
+      },
+      "opposite_direction": {
+        "cases": 5,
+        "predicted_pairs": 0,
+        "expected_pairs": 0
+      },
+      "queue": {
+        "cases": 5,
+        "predicted_pairs": 0,
+        "expected_pairs": 0
+      },
+      "legacy_crowd": {
+        "cases": 5,
+        "predicted_pairs": 0,
+        "expected_pairs": 5
+      },
+      "sparse_copy": {
+        "cases": 5,
+        "predicted_pairs": 0,
+        "expected_pairs": 5
+      }
+    }
+  },
+  "behave": {
+    "source": "ground-truth boxes, not detector output",
+    "analysis_s": 5.447637832956389,
+    "diagnostics": {
+      "input_tracks": 6,
+      "usable_tracks": 6,
+      "candidate_pairs": 8,
+      "track_quality": {
+        "0": 0.8986942818550203,
+        "1": 0.8393592677345538,
+        "2": 0.845962113659023,
+        "3": 0.7740174672489083,
+        "4": 0.7690156599552572,
+        "5": 1.0
+      },
+      "follows_many_suppressed": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "metrics": {
+      "positive_events": 1,
+      "detected_events": 0,
+      "event_recall": 0.0,
+      "false_alert_episodes_on_labelled_negatives": 0,
+      "labelled_negative_video_minutes": 6.207333333333334,
+      "false_alerts_per_labelled_negative_minute": 0.0,
+      "unscored_alert_episodes": 0,
+      "events": [
+        {
+          "groups": [
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "start": 251.68,
+          "end": 255.36,
+          "label": "Following",
+          "line": 27,
+          "original_frames": [
+            6293,
+            6384
+          ],
+          "pair": [
+            0,
+            1
+          ],
+          "detected": false,
+          "delay_s": null,
+          "shorter_than_window": true
+        }
+      ],
+      "protocol": "First emission must fall inside the labelled event and match directed participant IDs. Incomplete annotations: unlabelled time/pairs are unknown. Scene and rarity heuristics use the full clip; evaluation is offline."
+    }
+  },
+  "video": {
+    "source": "out/behave-video/tracks.json",
+    "analysis_s": 0.21666525001637638,
+    "diagnostics": {
+      "input_tracks": 23,
+      "usable_tracks": 7,
+      "candidate_pairs": 5,
+      "track_quality": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "11": 1.0,
+        "13": 1.0,
+        "63": 1.0,
+        "66": 1.0
+      },
+      "follows_many_suppressed": []
+    },
+    "alerts": 0,
+    "association": {
+      "mapping": {
+        "1": 4,
+        "2": 2,
+        "3": 3,
+        "4": 0,
+        "11": 1,
+        "13": 0,
+        "17": 1,
+        "63": 0,
+        "66": 2,
+        "69": 0,
+        "77": 3,
+        "81": 0
+      },
+      "tracks": {
+        "1": {
+          "annotation_id": 4,
+          "matched_frames": 78,
+          "purity": 0.8974358974358975
+        },
+        "2": {
+          "annotation_id": 2,
+          "matched_frames": 78,
+          "purity": 1.0
+        },
+        "3": {
+          "annotation_id": 3,
+          "matched_frames": 73,
+          "purity": 1.0
+        },
+        "5": {
+          "annotation_id": 1,
+          "matched_frames": 1,
+          "purity": 1.0
+        },
+        "4": {
+          "annotation_id": 0,
+          "matched_frames": 5,
+          "purity": 1.0
+        },
+        "10": {
+          "annotation_id": 0,
+          "matched_frames": 2,
+          "purity": 1.0
+        },
+        "11": {
+          "annotation_id": 1,
+          "matched_frames": 62,
+          "purity": 1.0
+        },
+        "13": {
+          "annotation_id": 0,
+          "matched_frames": 76,
+          "purity": 1.0
+        },
+        "17": {
+          "annotation_id": 1,
+          "matched_frames": 8,
+          "purity": 1.0
+        },
+        "18": {
+          "annotation_id": 2,
+          "matched_frames": 1,
+          "purity": 1.0
+        },
+        "56": {
+          "annotation_id": 0,
+          "matched_frames": 3,
+          "purity": 1.0
+        },
+        "63": {
+          "annotation_id": 0,
+          "matched_frames": 19,
+          "purity": 0.631578947368421
+        },
+        "67": {
+          "annotation_id": 2,
+          "matched_frames": 1,
+          "purity": 1.0
+        },
+        "66": {
+          "annotation_id": 2,
+          "matched_frames": 23,
+          "purity": 0.6956521739130435
+        },
+        "69": {
+          "annotation_id": 0,
+          "matched_frames": 20,
+          "purity": 0.65
+        },
+        "77": {
+          "annotation_id": 3,
+          "matched_frames": 13,
+          "purity": 1.0
+        },
+        "81": {
+          "annotation_id": 0,
+          "matched_frames": 7,
+          "purity": 1.0
+        }
+      },
+      "matched_annotated_boxes": 470,
+      "annotated_boxes_at_sampled_frames": 864,
+      "annotated_box_coverage": 0.5439814814814815,
+      "iou_threshold": 0.3,
+      "purity_threshold": 0.6,
+      "note": "Diagnostic IoU assignment, not official tracking metrics. Incomplete ground truth prevents detection precision claims."
+    },
+    "unmapped_alerts": 0,
+    "metrics": {
+      "positive_events": 1,
+      "detected_events": 0,
+      "event_recall": 0.0,
+      "false_alert_episodes_on_labelled_negatives": 0,
+      "labelled_negative_video_minutes": 0.6413333333333336,
+      "false_alerts_per_labelled_negative_minute": 0.0,
+      "unscored_alert_episodes": 0,
+      "events": [
+        {
+          "groups": [
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ],
+          "start": 251.68,
+          "end": 255.36,
+          "label": "Following",
+          "line": 27,
+          "original_frames": [
+            6293,
+            6384
+          ],
+          "pair": [
+            0,
+            1
+          ],
+          "detected": false,
+          "delay_s": null,
+          "shorter_than_window": true
+        }
+      ],
+      "protocol": "First emission must fall inside the labelled event and match directed participant IDs. Incomplete annotations: unlabelled time/pairs are unknown. Scene and rarity heuristics use the full clip; evaluation is offline."
+    },
+    "clip_seconds": [
+      220.0,
+      280.0
+    ],
+    "extraction": {
+      "elapsed_s": 28.525174333015457,
+      "weights": "data/yolov8n.pt",
+      "imgsz": 640,
+      "confidence": 0.25,
+      "device": "cpu",
+      "sampled_frames": 300,
+      "ultralytics_version": "8.4.239"
+    },
+    "note": "Detector IDs mapped to annotation IDs by temporal IoU votes for evaluation only."
+  },
+  "dataset_provenance": {
+    "1-11200.avi": {
+      "url": "https://groups.inf.ed.ac.uk/vision/DATASETS/BEHAVEDATA/INTERACTIONS/1-11200.avi",
+      "bytes": 19102832,
+      "sha256": "000e23b7b2fde9e211802fd825b9f864c9d7312b20e21fa63962c3c4da67121c"
+    },
+    "1-11200.xgtf": {
+      "url": "https://groups.inf.ed.ac.uk/vision/DATASETS/BEHAVEDATA/INTERACTIONS/1-11200.xgtf",
+      "bytes": 739085,
+      "sha256": "a6e375cb88a2e540382033d1b6786fc574c6a296f5a09acc605315a01dd333c2"
+    },
+    "markup.txt": {
+      "url": "https://groups.inf.ed.ac.uk/vision/DATASETS/BEHAVEDATA/INTERACTIONS/markup.txt",
+      "bytes": 6565,
+      "sha256": "0b17bc8c1fec3f9336a2a013a9c0bb2be586bbf895f3cc4ed498eebbf801e719"
+    }
+  },
+  "model": {
+    "url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt",
+    "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+  },
+  "evaluation_date": "2026-12-14",
+  "development_seed": 0,
+  "evaluation_seeds": [
+    12,
+    13,
+    14,
+    15,
+    16
+  ]
+}
